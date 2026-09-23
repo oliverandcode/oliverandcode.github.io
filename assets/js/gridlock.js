@@ -1,16 +1,17 @@
 // =====================================================
 //  GRIDLOCK: CONSTRUCTION SITE ESCAPE
 //  A sliding-block puzzle. The worker (👷, 1×2 horizontal)
-//  must reach the right exit on row 1 (0-indexed).
+//  must reach the right exit on row 2 (0-indexed).
 //
 //  Grid: 6×6. Cell size: 60px. Board: 360×360px.
 //  Pieces are dragged (mouse + touch) along their axis.
 //
 //  PUZZLE FORMAT  (used in PUZZLES array below):
 //  Each piece: { id, emoji, type:'h'|'v'|'worker',
-//                col, row, len }
+//                col, row, len, size }
 //    col/row = top-left cell (0-indexed)
 //    len     = number of cells (h=wide, v=tall)
+//    size    = 'worker' | 'short' | 'long' (controls CSS class)
 // =====================================================
 
 (function () {
@@ -76,10 +77,10 @@
   ];
 
   const CELL  = 60;
-  const GRID  = 6;
+  const EXIT_COL  = 6;
   // const EXIT_ROW = 2;   // the worker must exit from this row // NOTE: unused
 
-  let state  = [];      // current piece positions {id, col, row, ...rest}
+  let state  = [];      // current piece positions {id, col, row, ...}
   let puzzle = null;
 
   const board    = document.getElementById('gl-board');
@@ -102,21 +103,50 @@
     return cells;
   }
 
-  function buildGrid(except) {
-    const g = Array.from({ length: GRID }, () => Array(GRID).fill(null));
+  // Build a 2D grid of piece IDs, optionally excluding one piece
+  // (the one currently being dragged). Used for collision detection.
+  function buildGrid(exceptId) {
+    const g = Array.from({ length: EXIT_COL }, () => Array(EXIT_COL).fill(null));
     state.forEach(p => {
-      if (p.id === except) return;
+      if (p.id === exceptId) return;
       occupiedCells(p).forEach(({ c, r }) => {
-        if (r >= 0 && r < GRID && c >= 0 && c < GRID) g[r][c] = p.id;
+        if (r >= 0 && r < EXIT_COL && c >= 0 && c < EXIT_COL) g[r][c] = p.id;
       });
     });
     return g;
   }
 
+  // Compute the allowed [lo, hi] range for a piece given the current grid.
+  // Single source of truth — used by both onMove and onEnd.
+  function getAllowedRange(piece, grid) {
+    const isH = piece.type !== 'v';
+    const pos = isH ? piece.col : piece.row;
+    let lo = 0;
+    let hi = EXIT_COL - piece.len;
+
+    if (isH) {
+      for (let c = pos - 1; c >= 0; c--) {
+        if (grid[piece.row][c]) { lo = c + 1; break; }
+      }
+      for (let c = pos + 1; c < EXIT_COL; c++) {
+        if (grid[piece.row][c]) { hi = c - piece.len; break; }
+      }
+    } else {
+      for (let r = pos - 1; r >= 0; r--) {
+        if (grid[r][piece.col]) { lo = r + 1; break; }
+      }
+      for (let r = pos + 1; r < EXIT_COL; r++) {
+        if (grid[r][piece.col]) { hi = r - piece.len; break; }
+      }
+    }
+
+    return { lo, hi };
+  }
+
   function isWon() {
     const worker = state.find(p => p.id === 'worker');
     // Worker exits when its right edge reaches column GRID
-    return worker.col + worker.len >= GRID;
+    return worker.col + worker.len >= EXIT_COL;
   }
 
   // ── Rendering ────────────────────────────────────────
@@ -124,13 +154,13 @@
   function render() {
     board.innerHTML = '';
     state.forEach(piece => {
-      const el = document.createElement('div');
-      el.className = 'gl-piece piece--' + piece.size;
-      el.dataset.id = piece.id;
-      el.style.left   = (piece.col * CELL) + 'px';
-      el.style.top    = (piece.row * CELL) + 'px';
-      el.style.width  = (piece.type === 'v' ? CELL : piece.len * CELL) + 'px';
-      el.style.height = (piece.type === 'v' ? piece.len * CELL : CELL) + 'px';
+      const el       = document.createElement('div');
+      el.className   = 'gl-piece piece--' + piece.size;
+      el.dataset.id  = piece.id;
+      el.style.left  = (piece.col * CELL) + 'px';
+      el.style.top   = (piece.row * CELL) + 'px';
+      el.style.width = (piece.type === 'v' ? CELL : piece.len * CELL) + 'px';
+      el.style.height= (piece.type === 'v' ? piece.len * CELL : CELL) + 'px';
       el.textContent = piece.emoji;
       el.style.fontSize = piece.len > 1 ? '22px' : '20px';
       attachDrag(el, piece);
@@ -144,12 +174,17 @@
     const isH = piece.type !== 'v';
     let startMouse, startPos, grid;
 
+    // snappedPos is updated every onMove and committed in onEnd.
+    // We never re-derive position from pixels — that's what caused overlaps.
+    let snappedPos;
+
     function onStart(e) {
       e.preventDefault();
-      const pt = e.touches ? e.touches[0] : e;
+      const pt   = e.touches ? e.touches[0] : e;
       startMouse = isH ? pt.clientX : pt.clientY;
       startPos   = isH ? piece.col  : piece.row;
-      grid = buildGrid(piece.id);
+      snappedPos = startPos;
+      grid       = buildGrid(piece.id);
 
       document.addEventListener('mousemove', onMove);
       document.addEventListener('touchmove', onMove, { passive: false });
@@ -159,59 +194,32 @@
 
     function onMove(e) {
       e.preventDefault();
-      const pt = e.touches ? e.touches[0] : e;
+      const pt    = e.touches ? e.touches[0] : e;
       const delta = ((isH ? pt.clientX : pt.clientY) - startMouse) / CELL;
       const raw   = startPos + delta;
 
-      // Find allowed range
-      let lo = 0, hi = GRID - piece.len;
-      if (isH) {
-        // scan left
-        for (let c = startPos - 1; c >= 0; c--) {
-          if (grid[piece.row][c]) { lo = c + 1; break; }
-        }
-        // scan right — allow exit (c === GRID means off-board for worker)
-        const maxC = piece.id === 'worker' ? GRID - piece.len : GRID - piece.len;
-        for (let c = startPos + 1; c <= maxC; c++) {
-          if (c < GRID && grid[piece.row][c]) { hi = c - piece.len; break; }
-        }
-      } else {
-        for (let r = startPos - 1; r >= 0; r--) {
-          if (grid[r][piece.col]) { lo = r + 1; break; }
-        }
-        for (let r = startPos + 1; r <= GRID - piece.len; r++) {
-          if (grid[r][piece.col]) { hi = r - piece.len; break; }
-        }
-      }
+      const { lo, hi } = getAllowedRange(piece, grid);
+      snappedPos = Math.round(clamp(raw, lo, hi));
 
-      const snapped = Math.round(clamp(raw, lo, hi));
-      if (isH) {
-        el.style.left = (snapped * CELL) + 'px';
-      } else {
-        el.style.top = (snapped * CELL) + 'px';
-      }
+      if (isH) el.style.left = (snappedPos * CELL) + 'px';
+      else     el.style.top  = (snappedPos * CELL) + 'px';
     }
 
-    function onEnd(e) {
+    function onEnd() {
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('touchmove', onMove);
       document.removeEventListener('mouseup',   onEnd);
       document.removeEventListener('touchend',  onEnd);
 
-      // Snap piece to grid
-      const rect  = board.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      const newCol = Math.round((elRect.left - rect.left) / CELL);
-      const newRow = Math.round((elRect.top  - rect.top)  / CELL);
-
-      piece.col = isH ? clamp(newCol, 0, GRID) : piece.col;
-      piece.row = isH ? piece.row : clamp(newRow, 0, GRID - piece.len);
+      // Commit the last snapped position — already validated by getAllowedRange.
+      if (isH) piece.col = snappedPos;
+      else     piece.row = snappedPos;
 
       render();
 
       if (isWon()) {
         statusEl.textContent = '🎉 The worker escaped! Great job!';
-        statusEl.className = 'game-status win';
+        statusEl.className   = 'game-status win';
       }
     }
 
@@ -243,12 +251,12 @@
   function hint() {
     const worker = state.find(p => p.id === 'worker');
     // Find the first blocker to the right of the worker
-    const grid = buildGrid('worker');
-    let blockerCol = GRID;
-    for (let c = worker.col + worker.len; c < GRID; c++) {
+    const grid   = buildGrid('worker');
+    let blockerCol = EXIT_COL;
+    for (let c = worker.col + worker.len; c < EXIT_COL; c++) {
       if (grid[worker.row][c]) { blockerCol = c; break; }
     }
-    if (blockerCol === GRID) {
+    if (blockerCol === EXIT_COL) {
       statusEl.textContent = 'Hint: Slide the 👷 all the way right to escape!';
     } else {
       const blockerId = grid[worker.row][blockerCol];
