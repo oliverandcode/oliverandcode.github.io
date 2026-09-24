@@ -11,7 +11,10 @@
 //                col, row, len, size }
 //    col/row = top-left cell (0-indexed)
 //    len     = number of cells (h=wide, v=tall)
-//    size    = 'worker' | 'short' | 'long' (controls CSS class)
+//    size    = 'worker' | 'short' | 'long' 
+//              Controls CSS class. 
+//              Pieces are color-coded by size. 
+//              Worker piece is its own color.
 // =====================================================
 
 (function () {
@@ -24,17 +27,17 @@
       difficulty: "easy",
       pieces: [
         { id:'worker', emoji:'👷', type:'worker', col:0, row:2, len:2, size: 'worker' },
-        { id:'p1',     emoji:'🗜️', type:'v',      col:5, row:0, len:2, size: 'short' }, // short vertical piece at top right
-        { id:'p2',     emoji:'🧱', type:'v',      col:2, row:1, len:2, size: 'short' }, // short vertical piece in front of worker
-        { id:'p3',     emoji:'⚙️', type:'v',      col:4, row:1, len:2, size: 'short' }, // short vertical piece
-        { id:'p4',     emoji:'🔨', type:'v',      col:3, row:2, len:2, size: 'short' }, // short vertical piece
-        { id:'p5',     emoji:'🔩', type:'v',      col:5, row:2, len:2, size: 'short' }, // short vertical piece blocking exit
-        { id:'p6',     emoji:'🧰', type:'v',      col:4, row:3, len:2, size: 'short' }, // short vertical piece
-        { id:'p7',     emoji:'🚜', type:'h',      col:2, row:0, len:3, size: 'long' }, // long horizontal piece
-        { id:'p8',     emoji:'🔧', type:'h',      col:0, row:1, len:2, size: 'short' }, // short horizontal piece next to worker
-        { id:'p9',     emoji:'🏗️', type:'h',      col:0, row:3, len:3, size: 'long' }, // long horizontal piece next to worker
-        { id:'p10',    emoji:'🪚', type:'h',      col:0, row:4, len:2, size: 'short' }, // short horizontal piece
-        { id:'p11',    emoji:'🚜', type:'h',      col:1, row:5, len:3, size: 'long' }, // long horizontal piece
+        { id:'p1',     emoji:'🗜️', type:'v',      col:5, row:0, len:2, size: 'short'  }, // short vertical, top right
+        { id:'p2',     emoji:'🧱', type:'v',      col:2, row:1, len:2, size: 'short'  }, // short vertical, in front of worker
+        { id:'p3',     emoji:'⚙️', type:'v',      col:4, row:1, len:2, size: 'short'  }, // short vertical
+        { id:'p4',     emoji:'🔨', type:'v',      col:3, row:2, len:2, size: 'short'  }, // short vertical
+        { id:'p5',     emoji:'🔩', type:'v',      col:5, row:2, len:2, size: 'short'  }, // short vertical, blocking exit
+        { id:'p6',     emoji:'🧰', type:'v',      col:4, row:3, len:2, size: 'short'  }, // short vertical
+        { id:'p7',     emoji:'🚜', type:'h',      col:2, row:0, len:3, size: 'long'   }, // long  horizontal
+        { id:'p8',     emoji:'🔧', type:'h',      col:0, row:1, len:2, size: 'short'  }, // short horizontal, next to worker
+        { id:'p9',     emoji:'🏗️', type:'h',      col:0, row:3, len:3, size: 'long'   }, // long  horizontal, next to worker
+        { id:'p10',    emoji:'🪚', type:'h',      col:0, row:4, len:2, size: 'short'  }, // short horizontal
+        { id:'p11',    emoji:'🚜', type:'h',      col:1, row:5, len:3, size: 'long'   }, // long  horizontal
       ]
     },
     {
@@ -42,17 +45,17 @@
       difficulty: "medium",
       pieces: [
         { id:'worker', emoji:'👷', type:'worker', col:1, row:2, len:2, size: 'worker' },
-        { id:'p1',     emoji:'🚜', type:'v',      col:0, row:0, len:3, size: 'long' }, // long vertical piece behind worker
-        { id:'p2',     emoji:'🧱', type:'v',      col:2, row:0, len:2, size: 'short' }, // short vertical piece above worker
-        { id:'p3',     emoji:'⚙️', type:'v',      col:3, row:2, len:2, size: 'short' }, // short vertical piece in front of worker
-        { id:'p4',     emoji:'🔨', type:'v',      col:4, row:1, len:2, size: 'short' }, // short vertical piece
-        { id:'p5',     emoji:'🦺', type:'v',      col:5, row:2, len:2, size: 'short' }, // short vertical piece blocking exit
-        { id:'p6',     emoji:'🗜️', type:'h',      col:3, row:0, len:2, size: 'short' }, // short horizontal piece up top
-        { id:'p7',     emoji:'🔩', type:'h',      col:0, row:3, len:2, size: 'short' }, // short horizontal piece next to worker
-        { id:'p8',     emoji:'🔧', type:'h',      col:1, row:4, len:2, size: 'short' }, // short horizontal piece
-        { id:'p9',     emoji:'🏗️', type:'h',      col:3, row:4, len:3, size: 'long' }, // long horizontal piece
-        { id:'p10',    emoji:'🚜', type:'h',      col:0, row:5, len:3, size: 'long' }, // long horizontal piece bottom row
-        { id:'p11',    emoji:'🪚', type:'h',      col:3, row:5, len:2, size: 'short' }, // short horizontal piece bottom row
+        { id:'p1',     emoji:'🚜', type:'v',      col:0, row:0, len:3, size: 'long'   }, // long  vertical, behind worker
+        { id:'p2',     emoji:'🧱', type:'v',      col:2, row:0, len:2, size: 'short'  }, // short vertical, above worker
+        { id:'p3',     emoji:'⚙️', type:'v',      col:3, row:2, len:2, size: 'short'  }, // short vertical, in front of worker
+        { id:'p4',     emoji:'🔨', type:'v',      col:4, row:1, len:2, size: 'short'  }, // short vertical
+        { id:'p5',     emoji:'🦺', type:'v',      col:5, row:2, len:2, size: 'short'  }, // short vertical, blocking exit
+        { id:'p6',     emoji:'🗜️', type:'h',      col:3, row:0, len:2, size: 'short'  }, // short horizontal, up top
+        { id:'p7',     emoji:'🔩', type:'h',      col:0, row:3, len:2, size: 'short'  }, // short horizontal, next to worker
+        { id:'p8',     emoji:'🔧', type:'h',      col:1, row:4, len:2, size: 'short'  }, // short horizontal
+        { id:'p9',     emoji:'🏗️', type:'h',      col:3, row:4, len:3, size: 'long'   }, // long  horizontal
+        { id:'p10',    emoji:'🚜', type:'h',      col:0, row:5, len:3, size: 'long'   }, // long  horizontal, bottom row
+        { id:'p11',    emoji:'🪚', type:'h',      col:3, row:5, len:2, size: 'short'  }, // short horizontal, bottom row
       ]
     },
     {
@@ -60,28 +63,28 @@
       difficulty: "hard",
       pieces: [
         { id:'worker', emoji:'👷', type:'worker', col:1, row:2, len:2, size: 'worker' },
-        { id:'p1',     emoji:'🚜', type:'v',      col:0, row:3, len:3, size: 'long' }, // long vertical piece bottom left
-        { id:'p2',     emoji:'🦺', type:'v',      col:1, row:4, len:2, size: 'short' }, // short vertical piece
-        { id:'p3',     emoji:'⚙️', type:'v',      col:2, row:4, len:2, size: 'short' }, // short vertical piece
-        { id:'p4',     emoji:'🔨', type:'v',      col:3, row:1, len:2, size: 'short' }, // short vertical piece in front of worker
-        { id:'p5',     emoji:'🏗️', type:'v',      col:4, row:2, len:3, size: 'long' }, // long vertical piece
-        { id:'p6',     emoji:'🧱', type:'v',      col:5, row:2, len:2, size: 'short' }, // short vertical piece blocking exit
-        { id:'p7',     emoji:'🧰', type:'v',      col:5, row:4, len:2, size: 'short' }, // short vertical piece
-        { id:'p8',     emoji:'🚜', type:'h',      col:0, row:0, len:3, size: 'long' }, // long horizontal piece top left
-        { id:'p9',     emoji:'🗜️', type:'h',      col:3, row:0, len:2, size: 'short' }, // short horizontal piece top row
-        { id:'p10',    emoji:'🏗️', type:'h',      col:0, row:1, len:3, size: 'long' }, // long horizontal piece next to worker
-        { id:'p11',    emoji:'🪚', type:'h',      col:1, row:3, len:2, size: 'short' }, // short horizontal piece next to worker
-        { id:'p12',    emoji:'🔧', type:'h',      col:3, row:5, len:2, size: 'short' }, // short horizontal piece bottom row
+        { id:'p1',     emoji:'🚜', type:'v',      col:0, row:3, len:3, size: 'long'   }, // long  vertical, bottom left
+        { id:'p2',     emoji:'🦺', type:'v',      col:1, row:4, len:2, size: 'short'  }, // short vertical
+        { id:'p3',     emoji:'⚙️', type:'v',      col:2, row:4, len:2, size: 'short'  }, // short vertical
+        { id:'p4',     emoji:'🔨', type:'v',      col:3, row:1, len:2, size: 'short'  }, // short vertical, in front of worker
+        { id:'p5',     emoji:'🏗️', type:'v',      col:4, row:2, len:3, size: 'long'   }, // long  vertical
+        { id:'p6',     emoji:'🧱', type:'v',      col:5, row:2, len:2, size: 'short'  }, // short vertical, blocking exit
+        { id:'p7',     emoji:'🧰', type:'v',      col:5, row:4, len:2, size: 'short'  }, // short vertical
+        { id:'p8',     emoji:'🚜', type:'h',      col:0, row:0, len:3, size: 'long'   }, // long  horizontal, top left
+        { id:'p9',     emoji:'🗜️', type:'h',      col:3, row:0, len:2, size: 'short'  }, // short horizontal, top row
+        { id:'p10',    emoji:'🏗️', type:'h',      col:0, row:1, len:3, size: 'long'   }, // long  horizontal, next to worker
+        { id:'p11',    emoji:'🪚', type:'h',      col:1, row:3, len:2, size: 'short'  }, // short horizontal, next to worker
+        { id:'p12',    emoji:'🔧', type:'h',      col:3, row:5, len:2, size: 'short'  }, // short horizontal, bottom row
       ]
     }
   ];
 
-  const CELL  = 60;
-  const EXIT_COL  = 6;
-  // const EXIT_ROW = 2;   // the worker must exit from this row // NOTE: unused
+  const CELL        = 60;
+  const GRID_LIMIT  = 6;
+  // const EXIT_ROW = 2;  // the worker must exit from this row // NOTE: unused
 
-  let state  = [];      // current piece positions {id, col, row, ...}
-  let puzzle = null;
+  let state  = [];        // current piece positions {id, col, row, ...}
+  // let puzzle = null;   // NOTE: unused
 
   const board    = document.getElementById('gl-board');
   const statusEl = document.getElementById('gl-status');
@@ -97,8 +100,8 @@
   function occupiedCells(piece) {
     const cells = [];
     for (let i = 0; i < piece.len; i++) {
-      if (piece.type === 'v') cells.push({ c: piece.col, r: piece.row + i });
-      else                    cells.push({ c: piece.col + i, r: piece.row });
+      if (piece.type === 'v') { cells.push({ c: piece.col, r: piece.row + i }); }
+      else                    { cells.push({ c: piece.col + i, r: piece.row }); }
     }
     return cells;
   }
@@ -106,37 +109,37 @@
   // Build a 2D grid of piece IDs, optionally excluding one piece
   // (the one currently being dragged). Used for collision detection.
   function buildGrid(exceptId) {
-    const g = Array.from({ length: EXIT_COL }, () => Array(EXIT_COL).fill(null));
-    state.forEach(p => {
-      if (p.id === exceptId) return;
-      occupiedCells(p).forEach(({ c, r }) => {
-        if (r >= 0 && r < EXIT_COL && c >= 0 && c < EXIT_COL) g[r][c] = p.id;
+    const grid = Array.from({ length: GRID_LIMIT }, () => Array(GRID_LIMIT).fill(null));
+    state.forEach(piece => {
+      if (piece.id === exceptId) { return; }
+      occupiedCells(piece).forEach(({ c: col, r: row }) => {
+        if (row >= 0 && row < GRID_LIMIT && col >= 0 && col < GRID_LIMIT) { grid[row][col] = piece.id; }
       });
     });
-    return g;
+    return grid;
   }
 
   // Compute the allowed [lo, hi] range for a piece given the current grid.
   // Single source of truth — used by both onMove and onEnd.
   function getAllowedRange(piece, grid) {
-    const isH = piece.type !== 'v';
-    const pos = isH ? piece.col : piece.row;
-    let lo = 0;
-    let hi = EXIT_COL - piece.len;
+    const isVertical = (piece.type == 'v');
+    const position   = isVertical ? piece.row : piece.col;
+    let   lo         = 0;
+    let   hi         = GRID_LIMIT - piece.len;
 
-    if (isH) {
-      for (let c = pos - 1; c >= 0; c--) {
-        if (grid[piece.row][c]) { lo = c + 1; break; }
+    if (isVertical) {
+      for (let row = position - 1; row >= 0; row--) {
+        if (grid[row][piece.col]) { lo = row + 1; break; }
       }
-      for (let c = pos + 1; c < EXIT_COL; c++) {
-        if (grid[piece.row][c]) { hi = c - piece.len; break; }
+      for (let row = position + 1; row < GRID_LIMIT; row++) {
+        if (grid[row][piece.col]) { hi = row - piece.len; break; }
       }
     } else {
-      for (let r = pos - 1; r >= 0; r--) {
-        if (grid[r][piece.col]) { lo = r + 1; break; }
+      for (let col = position - 1; col >= 0; col--) {
+        if (grid[piece.row][col]) { lo = col + 1; break; }
       }
-      for (let r = pos + 1; r < EXIT_COL; r++) {
-        if (grid[r][piece.col]) { hi = r - piece.len; break; }
+      for (let col = position + 1; col < GRID_LIMIT; col++) {
+        if (grid[piece.row][col]) { hi = col - piece.len; break; }
       }
     }
 
@@ -144,9 +147,9 @@
   }
 
   function isWon() {
-    const worker = state.find(p => p.id === 'worker');
-    // Worker exits when its right edge reaches column GRID
-    return worker.col + worker.len >= EXIT_COL;
+    const worker = state.find(piece => piece.id === 'worker');
+    // Worker exits when its right edge reaches column GRID_LIMIT
+    return worker.col + worker.len >= GRID_LIMIT;
   }
 
   // ── Rendering ────────────────────────────────────────
@@ -171,38 +174,38 @@
   // ── Drag logic ────────────────────────────────────────
 
   function attachDrag(el, piece) {
-    const isH = piece.type !== 'v';
-    let startMouse, startPos, grid;
+    const isVertical = (piece.type == 'v');
+    let startMouse, startPosition, grid;
 
-    // snappedPos is updated every onMove and committed in onEnd.
-    // We never re-derive position from pixels — that's what caused overlaps.
-    let snappedPos;
+    // NOTE: snappedPosition is updated every onMove and committed in onEnd.
+    // We never re-derive position from pixels — that's what caused overlaps in the previous iteration.
+    let snappedPosition;
 
     function onStart(e) {
       e.preventDefault();
-      const pt   = e.touches ? e.touches[0] : e;
-      startMouse = isH ? pt.clientX : pt.clientY;
-      startPos   = isH ? piece.col  : piece.row;
-      snappedPos = startPos;
-      grid       = buildGrid(piece.id);
+      const point     = e.touches ? e.touches[0] : e;
+      startMouse      = isVertical ? point.clientY : point.clientX;
+      startPosition   = isVertical ? piece.row : piece.col;
+      snappedPosition = startPosition;
+      grid            = buildGrid(piece.id);
 
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('touchmove', onMove, { passive: false });
-      document.addEventListener('mouseup',   onEnd);
-      document.addEventListener('touchend',  onEnd);
+      document.addEventListener('mousemove',  onMove);
+      document.addEventListener('touchmove',  onMove, { passive: false });
+      document.addEventListener('mouseup',    onEnd);
+      document.addEventListener('touchend',   onEnd);
     }
 
     function onMove(e) {
       e.preventDefault();
-      const pt    = e.touches ? e.touches[0] : e;
-      const delta = ((isH ? pt.clientX : pt.clientY) - startMouse) / CELL;
-      const raw   = startPos + delta;
+      const point = e.touches ? e.touches[0] : e;
+      const delta = ((isVertical ? point.clientY : point.clientX) - startMouse) / CELL;
+      const raw   = startPosition + delta;
 
       const { lo, hi } = getAllowedRange(piece, grid);
-      snappedPos = Math.round(clamp(raw, lo, hi));
+      snappedPosition  = Math.round(clamp(raw, lo, hi));
 
-      if (isH) el.style.left = (snappedPos * CELL) + 'px';
-      else     el.style.top  = (snappedPos * CELL) + 'px';
+      if (isVertical) { el.style.top  = (snappedPosition * CELL) + 'px'; }
+      else            { el.style.left = (snappedPosition * CELL) + 'px'; }
     }
 
     function onEnd() {
@@ -212,8 +215,8 @@
       document.removeEventListener('touchend',  onEnd);
 
       // Commit the last snapped position — already validated by getAllowedRange.
-      if (isH) piece.col = snappedPos;
-      else     piece.row = snappedPos;
+      if (isVertical) { piece.row = snappedPosition; }
+      else            { piece.col = snappedPosition; }
 
       render();
 
@@ -229,18 +232,17 @@
 
   // ── Puzzle setup ─────────────────────────────────────
 
-  function loadPuzzle(p) {
-    puzzle = p;
+  function loadPuzzle(puzzle) {
     // Deep copy piece positions into state
-    state = p.pieces.map(pc => Object.assign({}, pc));
-    statusEl.textContent = p.name + ' (difficulty: ' + p.difficulty + ')';
+    state = puzzle.pieces.map(pc => Object.assign({}, pc));
+    statusEl.textContent = puzzle.name + ' (difficulty: ' + puzzle.difficulty + ')';
     statusEl.className = 'game-status';
     render();
   }
 
   function newPuzzle() {
-    const p = PUZZLES[Math.floor(Math.random() * PUZZLES.length)];
-    loadPuzzle(p);
+    const puzzle = PUZZLES[Math.floor(Math.random() * PUZZLES.length)];
+    loadPuzzle(puzzle);
   }
 
   // ── Hint ─────────────────────────────────────────────
@@ -249,18 +251,19 @@
   // They just tell you which piece is very obviously in your way.
 
   function hint() {
-    const worker = state.find(p => p.id === 'worker');
+    const worker   = state.find(piece => piece.id === 'worker');
     // Find the first blocker to the right of the worker
-    const grid   = buildGrid('worker');
-    let blockerCol = EXIT_COL;
-    for (let c = worker.col + worker.len; c < EXIT_COL; c++) {
+    const grid     = buildGrid('worker');
+    let blockerCol = GRID_LIMIT;
+
+    for (let c = worker.col + worker.len; c < GRID_LIMIT; c++) {
       if (grid[worker.row][c]) { blockerCol = c; break; }
     }
-    if (blockerCol === EXIT_COL) {
+    if (blockerCol === GRID_LIMIT) {
       statusEl.textContent = 'Hint: Slide the 👷 all the way right to escape!';
     } else {
       const blockerId = grid[worker.row][blockerCol];
-      const blocker   = state.find(p => p.id === blockerId);
+      const blocker   = state.find(piece => piece.id === blockerId);
       statusEl.textContent = `Hint: Move the ${blocker.emoji} out of row ${worker.row + 1} first.`;
     }
     statusEl.className = 'game-status hint';
