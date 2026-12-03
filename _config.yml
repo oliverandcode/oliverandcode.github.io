@@ -4,7 +4,7 @@
 #  These variables are available everywhere as site.*
 # =====================================================
 
-# ── Identity ─────────────────────────────────────────
+# Identity
 title:       "Oliver & Co(de)" # site name
 tagline:     "code + commentary + curiosity" # 3–5 words shown in the header
 description: "A software engineer's notes on building things." # NOTE: where does this display? it's referenced in _includes/head.html
@@ -31,24 +31,24 @@ dog_photo:
   flip_hint: "Roll over!"
   flip_back_hint: "Click to see my dog again"
 
-# ── Job title shown large on home page ───────────────
+# Job title shown large on home page
 job_title: "Software Engineer"
 
-# ── Deploy ───────────────────────────────────────────
+# Deploy 
 baseurl: "" # leave empty for yourusername.github.io
 # url:     "https://oliverandcode.github.io"
 url: http://www.oliverandcode.com/
 
-# ── Blog ─────────────────────────────────────────────
+# Blog 
 blog_headline: "The Poetical Science" # H1 shown on the blog index
 default_author: "Oliver Ayers" # used when a post omits `author:`
 
 # TODO: BUGFIX: fix broken pagination (but retain modularization)
-# ── Pagination ───────────────────────────────────────
+# Pagination 
 paginate:      10
 paginate_path: "/blog/page:num/"
 
-# ── Build ────────────────────────────────────────────
+# Build 
 markdown:    kramdown
 highlighter: rouge
 permalink:   /blog/:year/:month/:day/:title/
