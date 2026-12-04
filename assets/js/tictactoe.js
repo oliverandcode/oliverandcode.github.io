@@ -1,6 +1,6 @@
 // =====================================================
 //  TIC-TAC-TOE
-//  Loaded only on the projects page.
+//  No longer loaded on the project_list page.
 //  Markup lives in _includes/tictactoe.html
 // =====================================================
 

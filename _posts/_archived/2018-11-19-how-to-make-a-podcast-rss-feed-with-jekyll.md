@@ -6,7 +6,7 @@ date: 2018-11-19 16:00:00
 ### ...a Highly Specific and Meandering Tutorial
 
 #### **Intro**
-So, I really struggled with making the RSS feed for my podcast website - [Survivor Team Go!](http://www.survivorteamgo.com/) Also listed on my [Projects]({{site.url}}/projects/) page! -- and I thought I'd go through the steps (and missteps) I took, to kind of illuminate the process for anyone else looking to do the same thing.
+So, I really struggled with making the RSS feed for my podcast website - [Survivor Team Go!](http://www.survivorteamgo.com/) Also listed on my [Projects]({{site.url}}/project_list/) page! -- and I thought I'd go through the steps (and missteps) I took, to kind of illuminate the process for anyone else looking to do the same thing.
 
 This guide assumes you already have a lot of things set up:
 - a podcast

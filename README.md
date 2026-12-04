@@ -1,4 +1,4 @@
-## ✦ Project structure
+## Project structure
 
 ```
 oliverandcode.github.io/
@@ -21,13 +21,13 @@ oliverandcode.github.io/
 │   ├── category/                   ← contains all blog category pages (for filtering by category)
 │   │   └── category-name.html      ← individual category page
 │   └── index.html                  ← triggers jekyll-paginate # TODO: BUG: pagination is broken
-├── projects/
+├── project_list/
 │   └── index.md                    ← projects index 
 │
 ├── _layouts/
 │   ├── default.html                ← wraps every page (head, nav, footer, scripts)
 │   ├── home.html                   ← home page with name, job title,professional links 
-│   ├── projects.html               ← under-construction + tic-tac-toe # TODO: under construction (waiting for projects to be added)
+│   ├── project_list.html           ← under-construction + tic-tac-toe # TODO: under construction (waiting for projects to be added)
 │   ├── blog-index.html             ← paginated card grid for /blog/ # TODO: BUG: pagination is broken
 │   └── post.html                   ← single post with prev/next nav
 │
@@ -47,7 +47,7 @@ oliverandcode.github.io/
 │   ├── _hero.scss                  ← homepage hero
 │   ├── _about.scss                 ← about page styles
 │   ├── _blog.scss                  ← card grid, pagination, single post # TODO: fix pagination
-│   ├── _projects.scss              ← under-construction + game # TODO
+│   ├── _project_list.scss          ← under-construction + game # TODO
 │   └── _footer.scss                ← footer block
 ├── assets/
 │   ├── css/
@@ -56,9 +56,9 @@ oliverandcode.github.io/
 │   │   └── image.png                ← image files (logo, photos, alternate favicons, placeholders)
 │   └── js/
 │       ├── flip.js                  ← flip photo on about page to find easter egg (loaded only on /about)
-│       ├── gridlock.js              ← construction site sliding tile game logic (loaded only on /projects)
+│       ├── gridlock.js              ← construction site sliding tile game logic (loaded only on /project_list)
 │       ├── nav.js                   ← mobile hamburger (loaded everywhere)
-│       └── tictactoe.js             ← tic-tac-toe game NOTE: currently unused
+│       └── tictactoe.js             ← tic-tac-toe game (NOTE: currently unused)
 ├── .github/
 │   └── workflows/                   ← GitHub workflows
 │       └── jekyll.md                ← deploy to GitHub Pages
@@ -71,7 +71,7 @@ oliverandcode.github.io/
 
 ---
 
-## ✦ Run locally
+## Run locally
 
 ```bash
 bundle install
@@ -83,7 +83,7 @@ Requires Ruby ≥ 3.0. If you don't have it: `brew install ruby` on macOS.
 
 ---
 
-## ✦ TODO: Update blog
+## TODO: Update blog
 Create a file in `_posts/` named `YYYY-MM-DD-your-slug.md`:
 
 ```markdown
@@ -103,10 +103,10 @@ NOTE: Considering Obsidian notebook for blog post updates.
 
 ---
 
-## ✦ TODO: Replace cover photo
+## TODO: Replace cover photo
 Replace `assets/img/placeholder.jpg` with an actual professional headshot (keep the filename, or update the `<img src>` in `index.html`).
 
 ---
 
-## ✦ TODO: Add real projects
-Replace the "Under Construction" content in `_layouts/projects.html` with project cards. 
+## TODO: Add real projects
+Replace the "Under Construction" content in `_layouts/project_list.html` with project cards. 
