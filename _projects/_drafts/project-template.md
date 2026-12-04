@@ -1,15 +1,15 @@
 ---
-title:      Project Title
-image:      placeholder.jpg
-summary:    A brief (<160 character) summary of the project, shown on mouseover.
-status:     idea
-created:    2026 # the year work began/date of repo's creation
-sunset:     # Leave blank if active development is ongoing, or make a judgement
-            # call on when I stopped working on / maintaining this project.
-source_code: https://github.com/oliverandcode/repo_name
-live_demo:  https://live-demo-link-if-applicable.vercel.app/
-stack:      [Node.js, Nest.js, PostgreSQL, Apollo GraphQL, Prisma, Pothos, React Native]
-more_markdown: |
+title:          Project Title
+image:          placeholder.jpg
+summary:        A brief (<160 character) summary of the project, shown on mouseover.
+status:         idea    # TODO: enums?
+created:        2026    # the year work began/date of repo's creation
+sunset:                 # Leave blank for active development, or make a call on 
+                        # when I stopped working on / maintaining this project.
+source_code:    https://github.com/oliverandcode/repo_name
+live_demo:      https://live-demo-link-if-applicable.vercel.app/
+tech_stack:     [Node.js, Nest.js, PostgreSQL, Apollo GraphQL, Prisma, Pothos, React Native]
+more_markdown:  |
     If at some point I need additional markdown sections, distinct from the 
     description (e.g. "Roadblocks" or "Why I chose this tech stack" perhaps), 
     use a YAML blcock scalar (`|`) to create the section in the project file's 
