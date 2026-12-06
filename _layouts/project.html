@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% if jekyll.environment != "development" and site.hidden_statuses contains page.status %}
+  <div class="container">
+    <h1>Project Not Available</h1>
+    <p>This project is currently in progress or archived. <a href="{{ '/projects/' | relative_url }}">Back to all projects</a>.</p>
+  </div>
+{% else %}
+    <article class="project-detail">
+        <header>
+            <h1>{{ page.title }}</h1>
+            <ul class="tech-tags">
+            {% for item in page.tech_stack %}
+                <li>{{ item }}</li>
+            {% endfor %}
+            </ul>
+        </header>
+
+        <section class="project-description">
+            {{ content }}
+        </section>
+
+        <footer>
+            <a href="{{ page.repo_url }}">View Source</a>
+        </footer>
+    </article>
+{% endif %}

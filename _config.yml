@@ -69,9 +69,16 @@ defaults:
     values:
       layout: "project"
 
+hidden_statuses:
+  - idea
+  - roadmap
+  - archived
+  - abandoned
+
 # IMPORTANT: Do NOT add jekyll-paginate or jekyll-seo-tag to the plugins
 # list below. The github-pages gem already activates them. Declaring them
 # a second time causes "stack level too deep" errors at build time.
+#
 # Only add plugins here that are NOT already bundled by github-pages.
 # plugins:
 #   - some-other-plugin

@@ -7,6 +7,11 @@
   {%- endif -%}
 </title>
 
+<!-- hide in-progress/archived projects from search engines -->
+{% if jekyll.environment != "development" and site.hidden_statuses contains page.status %}
+  <meta name="robots" content="noindex, nofollow">
+{% endif %}
+
 <meta name="description" content="{{ page.description | default: site.description }}" />
 <link rel="canonical" href="{{ page.url | absolute_url }}" />
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />

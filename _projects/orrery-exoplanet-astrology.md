@@ -2,7 +2,7 @@
 title:          Orrery (Exoplanet Astrology)
 image:          placeholder.jpg
 summary:        Generate astrological charts for planets outside our solar system.
-status:         scaffold # 
+status:         scaffold # early stage work
 created:        2026 # the year work began/date of repo's creation
 sunset:         # blank: active development
 source_code:    https://github.com/oliverandcode/orrery

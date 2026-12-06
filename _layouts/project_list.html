@@ -1,7 +1,28 @@
 ---
 layout: default
 ---
+
 <div class="container">
+
+  <section class="projects-grid">
+    {% for project in site.projects %}
+      {% unless jekyll.environment != "development" and site.hidden_statuses contains project.status %}
+        <div class="project-card">
+          <h2><a href="{{ project.url }}">{{ project.title }}</a></h2>
+          <p>{{ project.summary }}</p>
+
+          {% if jekyll.environment == "development" and site.hidden_statuses contains project.status %}
+            <span class="dev-badge">Hidden in Prod ({{ project.status }})</span>
+          {% endif %}
+
+          <!-- Optional: If you want a Markdown field inside front matter instead of a plain summary -->
+          <!-- <div class="card-excerpt">
+            {{ project.excerpt | markdownify }}
+          </div> -->
+        </div>
+      {% endunless %}
+    {% endfor %}
+  </section>
 
   <div class="construction-wrap">
     <div class="construction-badge">🚧 Under Construction 🚧</div>

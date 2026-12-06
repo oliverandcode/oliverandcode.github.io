@@ -4,7 +4,7 @@ image:          placeholder.jpg
 summary:        A brief (<160 character) summary of the project, shown on mouseover.
 status:         idea    # TODO: enums?
 created:        2026    # the year work began/date of repo's creation
-sunset:                 # Leave blank for active development, or make a call on 
+sunset:         2026    # Leave blank for active development, or make a call on 
                         # when I stopped working on / maintaining this project.
 source_code:    https://github.com/oliverandcode/repo_name
 live_demo:      https://live-demo-link-if-applicable.vercel.app/
@@ -15,12 +15,14 @@ more_markdown:  |
     use a YAML blcock scalar (`|`) to create the section in the project file's 
     frontmatter, and pass it through Jekyll's built-in `markdownify` filter:
 
-    ```html
+    {% raw %}
+    ```liquid
     <!-- in _layouts/project.html -->
     <div class="roadblocks">
         {{ page.roadblocks | markdownify }}
     </div>
     ```
+    {% endraw %}
 ---
 
 ## Description Heading
@@ -57,6 +59,7 @@ Status should be one of the following:
 
 Here's a sample codeblock for styling status badges:
 
+{% raw %}
 ```css
 .status-badge {
   display: inline-block;
@@ -76,3 +79,4 @@ Here's a sample codeblock for styling status badges:
 .status-archived    { background: #f3f4f6; color: #374151; } /* gray (signals "inactive") */
 .status-abandoned   { background: #cb8787; color: #991b1b; } /* not visible except on local dashboard -- red ("do not enter") */
 ```
+{% endraw %}
